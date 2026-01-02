@@ -431,7 +431,7 @@ function Profile({ user, onUpdate, onBack }) {
   );
 }
 
-// ----------------- Dashboard Component -----------------
+
 function Dashboard({ user, allUsers, refreshUser, openProfile }) {
   const [vehicles, setVehicles] = useState(() => {
     try {
@@ -532,7 +532,7 @@ function Dashboard({ user, allUsers, refreshUser, openProfile }) {
   );
 }
 
-// ----------------- VehicleCard -----------------
+
 function VehicleCard({ vehicle, onSimulate, onDelete }) {
   const mapRef = useRef(null);
   const markerRef = useRef(null);
@@ -574,7 +574,7 @@ function VehicleCard({ vehicle, onSimulate, onDelete }) {
   );
 }
 
-// ----------------- FleetManager -----------------
+
 function FleetManager({ currentUser, users }) {
   const [vehicles, setVehicles] = useState(() => {
     try {

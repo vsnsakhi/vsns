@@ -5,7 +5,7 @@ import markerIconUrl from "leaflet/dist/images/marker-icon.png";
 import markerIcon2xUrl from "leaflet/dist/images/marker-icon-2x.png";
 import markerShadowUrl from "leaflet/dist/images/marker-shadow.png";
 
-// ----- Leaflet default marker fix -----
+
 L.Marker.prototype.options.icon = L.icon({
   iconRetinaUrl: markerIcon2xUrl,
   iconUrl: markerIconUrl,
@@ -15,12 +15,12 @@ L.Marker.prototype.options.icon = L.icon({
   popupAnchor: [1, -34],
 });
 
-// ----- LocalStorage keys -----
+
 const LS_USERS = "nf_users";
 const LS_CURRENT = "nf_current";
 const LS_VEHICLES = "nf_vehicles";
 
-// ----- Load/save users -----
+
 function loadUsers() {
   try {
     return JSON.parse(localStorage.getItem(LS_USERS) || "[]");
@@ -41,7 +41,7 @@ function clearCurrent() {
   localStorage.removeItem(LS_CURRENT);
 }
 
-// ----- Seed demo user -----
+
 (function seed() {
   const users = loadUsers();
   if (!users.length) {
@@ -65,7 +65,7 @@ function clearCurrent() {
   }
 })();
 
-// ----------------- App Component -----------------
+
 export default function App() {
   const [route, setRoute] = useState(getCurrent() ? "dashboard" : "login");
   const [users, setUsers] = useState(loadUsers());
@@ -157,7 +157,7 @@ export default function App() {
   );
 }
 
-// ----------------- Header -----------------
+
 function Header({ currentUser, onLogin, onLogout, setRoute }) {
   return (
     <header className="topbar">
@@ -198,7 +198,7 @@ function Header({ currentUser, onLogin, onLogout, setRoute }) {
   );
 }
 
-// ----------------- Login -----------------
+
 function Login({ users, onSuccess, goRegister }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -246,7 +246,7 @@ function Login({ users, onSuccess, goRegister }) {
   );
 }
 
-// ----------------- Register -----------------
+
 function Register({ onRegister, goLogin }) {
   const [form, setForm] = useState({
     name: "",
@@ -359,7 +359,7 @@ function Register({ onRegister, goLogin }) {
   );
 }
 
-// ----------------- Profile Component -----------------
+
 function Profile({ user, onUpdate, onBack }) {
   const [form, setForm] = useState({ ...user });
   const mapRef = useRef(null);
